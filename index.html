@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>All Mods Keys • Secure</title>
     <style>
-        /* ========== RESET & BODY ========== */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
         body { background: #e8e8e8; display: flex; justify-content: center; min-height: 100vh; }
 
@@ -21,7 +20,7 @@
         /* ========== HEADER ========== */
         .app-header {
             background: #ffffff;
-            padding: 18px 20px;
+            padding: 14px 16px;
             border-bottom: 1px solid #e5e5e5;
             display: flex;
             justify-content: space-between;
@@ -29,65 +28,67 @@
             position: sticky;
             top: 0;
             z-index: 50;
+            gap: 8px;
         }
         .header-title h1 {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
             color: #000;
             letter-spacing: -0.5px;
         }
         .header-title span { font-size: 11px; color: #888; display: block; margin-top: 2px; }
-        
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
         .auth-btn {
-            background: transparent;
+            background: #000;
             border: 1px solid #000;
-            padding: 6px 14px;
+            padding: 7px 10px;
             border-radius: 20px;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
-            color: #000;
+            color: #fff;
             transition: 0.2s;
+            white-space: nowrap;
         }
         .auth-btn:active { transform: scale(0.95); }
-        .auth-btn.logged { background: #d32f2f; color: #fff; border-color: #d32f2f; }
-
-        /* ========== ADMIN ADD FORM ========== */
-        .admin-form {
-            background: #ffffff;
-            padding: 16px;
-            margin: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid #e0e0e0;
-            display: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        .auth-btn.logged {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-color: #a5d6a7;
         }
-        .admin-form.visible { display: block; }
-        .admin-form h3 { font-size: 16px; margin-bottom: 10px; display: flex; gap: 8px; }
-        .admin-form input {
-            width: 100%;
-            padding: 10px 12px;
-            margin-bottom: 8px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 14px;
-            outline: none;
-            background: #fafafa;
-        }
-        .admin-form input:focus { border-color: #1a73e8; background: #fff; }
-        .btn-submit-form {
-            width: 100%;
-            background: #1a73e8;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 8px;
+        .codes-btn {
+            background: #f3e5f5;
+            border: 1px solid #ce93d8;
+            color: #6a1b9a;
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-size: 11px;
             font-weight: 600;
-            font-size: 15px;
             cursor: pointer;
-            transition: 0.2s;
+            white-space: nowrap;
+            display: none;
         }
-        .btn-submit-form:active { transform: scale(0.98); }
+        .codes-btn.visible { display: inline-block; }
+        .codes-btn:active { transform: scale(0.95); }
+
+        .premium-badge {
+            background: linear-gradient(135deg, #ffd700, #ffb300);
+            color: #5d4037;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            display: none;
+            box-shadow: 0 2px 6px rgba(255,179,0,0.4);
+        }
+        .premium-badge.visible { display: inline-block; }
 
         /* ========== GAME LIST ========== */
         .game-list {
@@ -102,27 +103,56 @@
         .game-item {
             display: flex;
             align-items: center;
-            padding: 12px 16px;
+            padding: 12px 14px;
             border-bottom: 8px solid #f5f5f5;
             background: #fff;
             position: relative;
         }
         .game-item:last-child { border-bottom: none; }
-        
+
+        /* ========== GAME ICON ========== */
         .game-icon {
             width: 48px;
             height: 48px;
             border-radius: 10px;
-            background: #e0e0e0;
-            margin-right: 14px;
+            background: #ececec;
+            margin-right: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
             flex-shrink: 0;
             overflow: hidden;
+            position: relative;
         }
-        .game-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .game-icon img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .game-icon img.loaded { opacity: 1; }
+        .game-icon .emoji-fallback {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .game-icon .emoji-fallback.show { opacity: 1; }
+        .game-icon.loading::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, #ececec 25%, #f7f7f7 50%, #ececec 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite;
+            z-index: 2;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
 
         .game-info {
             flex: 1;
@@ -143,26 +173,29 @@
         .game-key {
             font-size: 11px;
             color: #888;
-            margin-top: 2px;
+            margin-top: 3px;
             font-family: 'Consolas', monospace;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .game-key.locked { color: #bbb; letter-spacing: 1px; }
+        .game-key.revealed { color: #1a73e8; font-weight: 600; }
 
         .item-actions {
             display: flex;
-            align-items: center;
-            gap: 8px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
             flex-shrink: 0;
         }
         .btn-copy {
             background: #1a73e8;
             color: white;
             border: none;
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -170,17 +203,283 @@
         }
         .btn-copy:active { opacity: 0.7; transform: scale(0.95); }
         .btn-copy.copied { background: #34a853; }
-        
-        .btn-delete {
-            background: transparent;
-            border: none;
-            color: #d32f2f;
-            font-size: 18px;
+
+        .btn-download {
+            background: #fff;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
-            display: none;
-            padding: 0 4px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+            transition: all 0.2s;
         }
-        .btn-delete.visible { display: block; }
+        .btn-download:active { transform: scale(0.95); background: #e8f5e9; }
+        .btn-download.disabled {
+            background: #f5f5f5;
+            color: #bdbdbd;
+            border-color: #eee;
+            pointer-events: none;
+        }
+
+        /* ========== MODALS ========== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .modal-overlay.visible { display: flex; }
+
+        .modal-box {
+            background: white;
+            padding: 26px 22px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.25s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-box h2 { font-size: 20px; margin-bottom: 6px; color: #111; }
+        .modal-box p.sub { font-size: 13px; color: #888; margin-bottom: 16px; }
+        .modal-box input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        .modal-box input:focus { border-color: #1a73e8; }
+        .btn-primary {
+            width: 100%;
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .btn-primary:active { transform: scale(0.98); }
+        .close-x {
+            margin-top: 14px;
+            display: block;
+            color: #888;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .err-msg {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+        .err-msg.show { display: block; }
+
+        /* ========== PREMIUM POPUP ========== */
+        .price-tag {
+            font-size: 34px;
+            font-weight: 900;
+            color: #ff6f00;
+            margin: 8px 0 4px;
+            letter-spacing: -1px;
+        }
+        .price-tag small {
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            display: block;
+            margin-top: 2px;
+        }
+        .benefits {
+            background: #fff8e1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            text-align: left;
+            font-size: 13px;
+            color: #5d4037;
+            line-height: 1.7;
+        }
+        .benefits div { display: flex; align-items: center; gap: 6px; }
+        .contact-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 14px 0 8px;
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.2s;
+            cursor: pointer;
+            color: #fff;
+        }
+        .contact-link:active { transform: scale(0.97); }
+        .contact-link.instagram {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+        }
+        .contact-link.telegram {
+            background: #0088cc;
+        }
+        .unlock-section {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed #ddd;
+        }
+        .unlock-section p {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        .unlock-row {
+            display: flex;
+            gap: 6px;
+        }
+        .unlock-row input {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 10px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Consolas', monospace;
+        }
+        .unlock-row button {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .premium-note {
+            background: #e3f2fd;
+            border-left: 3px solid #1a73e8;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #1565c0;
+            text-align: left;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        /* ========== CODES LIST POPUP (ADMIN) ========== */
+        .codes-modal-box {
+            background: white;
+            padding: 22px 18px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.25s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .codes-modal-box h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: #111;
+            text-align: center;
+        }
+        .codes-modal-box p.sub {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .codes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .code-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f5f5f5;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .code-num {
+            font-size: 10px;
+            color: #999;
+            font-weight: 700;
+            min-width: 20px;
+        }
+        .code-text {
+            flex: 1;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #6a1b9a;
+            letter-spacing: 0.5px;
+            word-break: break-all;
+        }
+        .code-copy {
+            background: #6a1b9a;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .code-copy:active { transform: scale(0.95); }
+        .code-copy.copied { background: #34a853; }
+        .codes-warning {
+            background: #fff3cd;
+            border-left: 3px solid #ff9800;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #856404;
+            text-align: left;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
 
         /* ========== EMPTY STATE ========== */
         .empty-state {
@@ -190,52 +489,6 @@
             font-size: 15px;
         }
         .empty-state .icon { font-size: 40px; margin-bottom: 10px; }
-
-        /* ========== LOGIN MODAL ========== */
-        .login-modal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-        }
-        .login-box {
-            background: white;
-            padding: 30px 24px;
-            border-radius: 16px;
-            width: 90%;
-            max-width: 340px;
-            text-align: center;
-        }
-        .login-box h2 { font-size: 20px; margin-bottom: 20px; }
-        .login-box input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-        }
-        .login-box input:focus { border-color: #1a73e8; }
-        .login-box .btn-login {
-            width: 100%;
-            background: #000;
-            color: #fff;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .login-box .close-login {
-            margin-top: 12px;
-            display: block;
-            color: #888;
-            cursor: pointer;
-            font-size: 14px;
-        }
 
         /* ========== TOAST ========== */
         .toast-container {
@@ -271,17 +524,83 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- HEADER (Login option removed) -->
+        <!-- HEADER -->
         <div class="app-header">
             <div class="header-title">
                 <h1>All Mods Keys</h1>
                 <span>Latest Keys • Secure</span>
             </div>
-            <div style="font-size: 20px;">🛡️</div>
+            <div class="header-actions">
+                <button class="codes-btn" id="codesBtn" onclick="openCodesModal()">🎫 Codes</button>
+                <span class="premium-badge" id="premiumBadge">👑 PRO</span>
+                <button class="auth-btn" id="authToggleBtn" onclick="toggleAuth()">🔒 Login</button>
+            </div>
         </div>
 
-        <!-- GAME LIST (direct) -->
+        <!-- GAME LIST -->
         <div class="game-list" id="gameList"></div>
+    </div>
+
+    <!-- LOGIN MODAL (Admin) -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <h2>🔐 Admin Login</h2>
+            <p class="sub">Only admin can access this panel</p>
+            <input type="text" id="loginUser" placeholder="Username" autocomplete="off">
+            <input type="password" id="loginPass" placeholder="Password" autocomplete="off">
+            <button class="btn-primary" onclick="performLogin()">Login</button>
+            <div class="err-msg" id="loginError">❌ Invalid username or password</div>
+            <span class="close-x" onclick="closeModal('loginModal')">Cancel</span>
+        </div>
+    </div>
+
+    <!-- PREMIUM POPUP -->
+    <div class="modal-overlay" id="premiumModal">
+        <div class="modal-box">
+            <h2>👑 Buy Premium</h2>
+            <p class="sub">Unlock copy key feature</p>
+            <div class="price-tag">₹10<small>Lifetime Access</small></div>
+            <div class="benefits">
+                <div>✅ Copy all mod keys</div>
+                <div>✅ See all keys visibly</div>
+                <div>✅ Lifetime access</div>
+                <div>✅ Priority support</div>
+            </div>
+            <div class="contact-title">💬 Contact to Buy</div>
+            <div class="contact-links">
+                <a class="contact-link instagram" href="https://www.instagram.com/ishwar_purohit40" target="_blank" rel="noopener">
+                    📸 Instagram — @ishwar_purohit40
+                </a>
+                <a class="contact-link telegram" href="https://t.me/ishwar_purohit40" target="_blank" rel="noopener">
+                    ✈️ Telegram — @ishwar_purohit40
+                </a>
+            </div>
+            <div class="premium-note">
+                💡 <b>After payment</b>, admin will send you a <b>20-character unlock code</b> on Telegram/Instagram. Enter it below.
+            </div>
+            <div class="unlock-section">
+                <p>Enter your unlock code:</p>
+                <div class="unlock-row">
+                    <input type="text" id="premiumCodeInput" placeholder="WSMODSXXXXXXXXXXXXXX" maxlength="20" autocomplete="off">
+                    <button onclick="verifyPremiumCode()">Unlock</button>
+                </div>
+                <div class="err-msg" id="premiumError">❌ Invalid code. Contact admin.</div>
+            </div>
+            <span class="close-x" onclick="closeModal('premiumModal')">Close</span>
+        </div>
+    </div>
+
+    <!-- ADMIN CODES LIST MODAL -->
+    <div class="modal-overlay" id="codesModal">
+        <div class="codes-modal-box">
+            <h2>🎫 Premium Unlock Codes</h2>
+            <p class="sub">20-character codes • Give one to each buyer</p>
+            <div class="codes-warning">
+                ⚠️ <b>Only admin can see this.</b> हर buyer को एक unique 20-character code दें।
+            </div>
+            <div class="codes-list" id="codesList"></div>
+            <button class="btn-primary" onclick="closeModal('codesModal')" style="background:#6a1b9a">Close</button>
+        </div>
     </div>
 
     <!-- TOAST CONTAINER -->
@@ -289,184 +608,379 @@
 
     <script>
         (function() {
-            // ========== DEFAULT GAMES (includes "Brutal Dude Militia" and "Mobile Bus Simulator") ==========
+            // ==================================================
+            // 🔑 ADMIN CREDENTIALS
+            // ==================================================
+            const VALID_USERNAME = 'ishwar13441';
+            const VALID_PASSWORD = 'ishwar13441';
+
+            // ==================================================
+            // 🎫 15 UNIQUE PREMIUM CODES (20 characters each)
+            // ==================================================
+            const PREMIUM_CODES = [
+                'WSMODSA1B2C3D4E5F6G7',
+                'WSMODSH8I9J0K1L2M3N4',
+                'WSMODSO5P6Q7R8S9T0U1',
+                'WSMODSV2W3X4Y5Z6A7B8',
+                'WSMODSC9D0E1F2G3H4I5',
+                'WSMODSJ6K7L8M9N0O1P2',
+                'WSMODSQ3R4S5T6U7V8W9',
+                'WSMODSX0Y1Z2A3B4C5D6',
+                'WSMODSE7F8G9H0I1J2K3',
+                'WSMODSL4M5N6O7P8Q9R0',
+                'WSMODSS1T2U3V4W5X6Y7',
+                'WSMODSZ8A9B0C1D2E3F4',
+                'WSMODSG5H6I7J8K9L0M1',
+                'WSMODSN2O3P4Q5R6S7T8',
+                'WSMODSU9V0W1X2Y3Z4A5'
+            ];
+
+            // ==================================================
+            // 🖼️ ASSETS FOLDER CONFIG
+            // ==================================================
+            const ASSETS_FOLDER = 'assets';
+            const ASSETS_EXT = '.png';
+
+            // ==================================================
+            // 🎮 DEFAULT GAMES
+            // ✅ सभी downloadUrl अपडेटेड हैं (DevUploads links)
+            // ==================================================
             const DEFAULT_GAMES = [
                 {
                     id: 101,
                     name: "Snake lite",
                     key: "QmhhcmF0IE1lcmEgRGVzaCBIYQ==",
-                    icon: "https://yjjmibdxyezdjmaztnpm.supabase.co/storage/v1/object/public/app_9k1eb91gwmwx_mod_files/logos/1787215465560_image_search_1787212405177.png"
+                    downloadUrl: "https://devuploads.com/y1t00gun3j6u"
                 },
                 {
                     id: 102,
                     name: "Supermario",
                     key: "U3VwZXJNYXJpb1R3b0hE",
-                    icon: "https://yjjmibdxyezdjmaztnpm.supabase.co/storage/v1/object/public/app_9k1eb91gwmwx_mod_files/logos/1786436383890_image_search_1786436375770.jpg"
+                    downloadUrl: "https://devuploads.com/hmvyk8r8i5oo"
                 },
                 {
                     id: 103,
                     name: "Stickmanworrior",
                     key: "U3RpY2ttYW4gV2FycmlvcnM=",
-                    icon: "https://yjjmibdxyezdjmaztnpm.supabase.co/storage/v1/object/public/app_9k1eb91gwmwx_mod_files/logos/1786182541287_image_search_1786180514543.png"
+                    downloadUrl: "https://devuploads.com/0qu1sf0beoh0"
                 },
                 {
                     id: 104,
                     name: "Bullet strike",
                     key: "WSMODS-20BS26",
-                    icon: "https://yjjmibdxyezdjmaztnpm.supabase.co/storage/v1/object/public/app_9k1eb91gwmwx_mod_files/files/1785833795064_image_search_1785833517037.png"
+                    downloadUrl: "https://devuploads.com/r1pnm8qr9sdq"
                 },
                 {
                     id: 105,
                     name: "Brutal Dude Militia",
                     key: "aWxvdmV5b3VsYWtzaGl0YQ==",
-                    icon: "https://yjjmibdxyezdjmaztnpm.supabase.co/storage/v1/object/public/app_9k1eb91gwmwx_mod_files/logos/1787563632665_image_search_1787561844075.jpg"
+                    downloadUrl: "https://devuploads.com/gu31o0y9d5cv"
                 },
                 {
                     id: 106,
                     name: "Mobile Bus Simulator",
                     key: "KEY-2026-MBS-WSMODS-9583",
-                    icon: "https://nmhzrbathgtctjdlgtfv.supabase.co/storage/v1/object/public/uploads/1787881823522_app_icon.png"
+                    downloadUrl: "https://devuploads.com/aunwew572cei"
                 }
             ];
 
-            // ========== STORAGE AVAILABILITY CHECK ==========
-            // Some environments (e.g., sandboxed iframes) may throw on localStorage access.
+            // ========== ICON URL BUILDER ==========
+            function buildIconUrl(game) {
+                if (game.icon && game.icon.trim()) return game.icon;
+                return `${ASSETS_FOLDER}/${game.name}${ASSETS_EXT}`;
+            }
+
+            // ========== STORAGE ==========
             const STORAGE_AVAILABLE = (() => {
                 try {
-                    localStorage.setItem('__test__', '1');
-                    localStorage.removeItem('__test__');
+                    localStorage.setItem('__t__', '1');
+                    localStorage.removeItem('__t__');
                     return true;
-                } catch (e) {
-                    return false;
-                }
+                } catch (e) { return false; }
             })();
 
-            const STORAGE_KEY = 'modKeys_fixed_data_v2';
+            // ⚠️ version बढ़ाया ताकि नए downloadUrl fresh load हों
+            const STORAGE_KEY = 'modKeys_fixed_data_v5';
+            const AUTH_KEY = 'modKeys_auth_v1';
+            const PREMIUM_KEY = 'modKeys_premium_v1';
 
-            // ========== HELPER: Read games from storage or fallback ==========
             function getGames() {
-                if (!STORAGE_AVAILABLE) {
-                    // No localStorage – just return a copy of defaults.
-                    return JSON.parse(JSON.stringify(DEFAULT_GAMES));
-                }
+                if (!STORAGE_AVAILABLE) return JSON.parse(JSON.stringify(DEFAULT_GAMES));
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            return parsed;
-                        }
+                        const p = JSON.parse(raw);
+                        if (Array.isArray(p) && p.length > 0) return p;
                     }
-                } catch (e) {
-                    // ignore corrupted storage
-                }
-                // If nothing valid, fallback to defaults and try to save them (best effort)
-                const defaultsCopy = JSON.parse(JSON.stringify(DEFAULT_GAMES));
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultsCopy));
                 } catch (e) {}
-                return defaultsCopy;
+                const c = JSON.parse(JSON.stringify(DEFAULT_GAMES));
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); } catch (e) {}
+                return c;
             }
-
-            // ========== HELPER: Save games to storage (if available) ==========
-            function saveGames(games) {
+            function saveGames(g) {
                 if (!STORAGE_AVAILABLE) return;
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
-                } catch (e) {}
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(g)); } catch (e) {}
             }
-
-            // ========== Ensure default games are always present ==========
             function ensureDefaultGames(games) {
                 let changed = false;
-                DEFAULT_GAMES.forEach(defGame => {
-                    if (!games.some(g => g.id === defGame.id)) {
-                        games.push({ ...defGame });
+                DEFAULT_GAMES.forEach(def => {
+                    if (!games.some(g => g.id === def.id)) {
+                        games.push({ ...def });
                         changed = true;
                     }
                 });
                 return { games, changed };
             }
-
-            // ========== Initialize storage with defaults, merging if needed ==========
             function initializeData() {
-                if (!STORAGE_AVAILABLE) {
-                    // Just use defaults directly, no persistence.
-                    return JSON.parse(JSON.stringify(DEFAULT_GAMES));
-                }
-
-                let games = getGames();
-                const result = ensureDefaultGames(games);
-                if (result.changed) {
-                    saveGames(result.games);
-                }
-                return result.games;
+                if (!STORAGE_AVAILABLE) return JSON.parse(JSON.stringify(DEFAULT_GAMES));
+                let g = getGames();
+                const r = ensureDefaultGames(g);
+                if (r.changed) saveGames(r.games);
+                return r.games;
             }
 
-            // Get the final list to use (either from storage or defaults)
             let currentGames = initializeData();
+
+            // ========== STATE ==========
+            let isLoggedIn = false;
+            let isPremium = false;
+
+            function loadStates() {
+                try {
+                    isLoggedIn = sessionStorage.getItem(AUTH_KEY) === '1';
+                    isPremium = localStorage.getItem(PREMIUM_KEY) === '1';
+                } catch (e) {
+                    isLoggedIn = false;
+                    isPremium = false;
+                }
+            }
+            function saveAuth(v) {
+                try { sessionStorage.setItem(AUTH_KEY, v ? '1' : '0'); } catch (e) {}
+            }
+            function savePremium(v) {
+                try { localStorage.setItem(PREMIUM_KEY, v ? '1' : '0'); } catch (e) {}
+            }
+            loadStates();
 
             // ========== TOAST ==========
             function showToast(message, type = 'success') {
-                const container = document.getElementById('toastContainer');
-                const toast = document.createElement('div');
-                toast.className = `toast ${type}`;
-                toast.innerText = message;
-                container.appendChild(toast);
-                setTimeout(() => {
-                    if (toast.parentNode) toast.remove();
-                }, 2500);
+                const c = document.getElementById('toastContainer');
+                const t = document.createElement('div');
+                t.className = `toast ${type}`;
+                t.innerText = message;
+                c.appendChild(t);
+                setTimeout(() => { if (t.parentNode) t.remove(); }, 2500);
             }
 
-            // ========== RENDER LIST ==========
+            // ========== MODAL HELPERS ==========
+            window.closeModal = function(id) {
+                document.getElementById(id).classList.remove('visible');
+            };
+
+            // ========== HEADER UI ==========
+            function updateHeaderUI() {
+                const btn = document.getElementById('authToggleBtn');
+                const badge = document.getElementById('premiumBadge');
+                const codesBtn = document.getElementById('codesBtn');
+                if (btn) {
+                    if (isLoggedIn) {
+                        btn.textContent = '✅ Logged In';
+                        btn.classList.add('logged');
+                    } else {
+                        btn.textContent = '🔒 Login';
+                        btn.classList.remove('logged');
+                    }
+                }
+                if (badge) badge.classList.toggle('visible', isPremium);
+                if (codesBtn) codesBtn.classList.toggle('visible', isLoggedIn);
+            }
+
+            window.toggleAuth = function() {
+                if (isLoggedIn) {
+                    isLoggedIn = false;
+                    saveAuth(false);
+                    updateHeaderUI();
+                    renderList();
+                    showToast('Logged out');
+                } else {
+                    document.getElementById('loginModal').classList.add('visible');
+                    document.getElementById('loginError').classList.remove('show');
+                    document.getElementById('loginUser').value = '';
+                    document.getElementById('loginPass').value = '';
+                    setTimeout(() => document.getElementById('loginUser').focus(), 100);
+                }
+            };
+
+            window.performLogin = function() {
+                const u = document.getElementById('loginUser').value.trim();
+                const p = document.getElementById('loginPass').value.trim();
+                const err = document.getElementById('loginError');
+                if (u === VALID_USERNAME && p === VALID_PASSWORD) {
+                    isLoggedIn = true;
+                    saveAuth(true);
+                    err.classList.remove('show');
+                    closeModal('loginModal');
+                    updateHeaderUI();
+                    renderList();
+                    showToast('✅ Admin login successful!');
+                } else {
+                    err.classList.add('show');
+                }
+            };
+
+            // ========== PREMIUM ==========
+            window.openPremiumModal = function() {
+                document.getElementById('premiumModal').classList.add('visible');
+                document.getElementById('premiumError').classList.remove('show');
+                document.getElementById('premiumCodeInput').value = '';
+            };
+
+            window.verifyPremiumCode = function() {
+                const code = document.getElementById('premiumCodeInput').value.trim().toUpperCase();
+                const err = document.getElementById('premiumError');
+                if (PREMIUM_CODES.includes(code)) {
+                    isPremium = true;
+                    savePremium(true);
+                    err.classList.remove('show');
+                    closeModal('premiumModal');
+                    updateHeaderUI();
+                    renderList();
+                    showToast('👑 Premium activated! Enjoy 🎉');
+                } else {
+                    err.classList.add('show');
+                }
+            };
+
+            // ========== ADMIN CODES LIST ==========
+            window.openCodesModal = function() {
+                if (!isLoggedIn) {
+                    showToast('🔒 Admin login required', 'error');
+                    return;
+                }
+                const list = document.getElementById('codesList');
+                let html = '';
+                PREMIUM_CODES.forEach((code, index) => {
+                    html += `
+                        <div class="code-row">
+                            <span class="code-num">#${String(index + 1).padStart(2, '0')}</span>
+                            <span class="code-text">${code}</span>
+                            <button class="code-copy" onclick="copyCode('${code}', this)">📋 Copy</button>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+                document.getElementById('codesModal').classList.add('visible');
+            };
+
+            window.copyCode = function(code, btn) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).then(() => {
+                        btn.textContent = '✅';
+                        btn.classList.add('copied');
+                        showToast(`📋 Code copied!`);
+                        setTimeout(() => {
+                            btn.textContent = '📋 Copy';
+                            btn.classList.remove('copied');
+                        }, 1500);
+                    }).catch(() => fallbackCopyCode(code, btn));
+                } else {
+                    fallbackCopyCode(code, btn);
+                }
+            };
+
+            function fallbackCopyCode(code, btn) {
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    btn.textContent = '✅';
+                    btn.classList.add('copied');
+                    showToast(`📋 Code copied!`);
+                    setTimeout(() => {
+                        btn.textContent = '📋 Copy';
+                        btn.classList.remove('copied');
+                    }, 1500);
+                } catch (e) {
+                    showToast('Copy failed', 'error');
+                }
+                document.body.removeChild(ta);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter') return;
+                if (document.getElementById('loginModal').classList.contains('visible')) performLogin();
+                if (document.getElementById('premiumModal').classList.contains('visible')) verifyPremiumCode();
+            });
+
+            // ========== RENDER ==========
             function renderList() {
-                const listContainer = document.getElementById('gameList');
+                const list = document.getElementById('gameList');
 
                 if (currentGames.length === 0) {
-                    listContainer.innerHTML = `<div class="empty-state"><div class="icon">📭</div>No keys available</div>`;
+                    list.innerHTML = `<div class="empty-state"><div class="icon">📭</div>No keys available</div>`;
                     return;
                 }
 
+                const canCopy = isLoggedIn || isPremium;
+
                 let html = '';
                 currentGames.forEach(game => {
-                    let iconHtml = '';
-                    if (game.icon && game.icon.startsWith('http')) {
-                        iconHtml = `<img src="${game.icon}" alt="icon" onerror="this.parentNode.innerHTML='🎮'">`;
-                    } else {
-                        iconHtml = game.icon || '🎮';
-                    }
+                    const iconUrl = buildIconUrl(game);
+
+                    const iconMarkup = `
+                        <div class="game-icon loading">
+                            <img src="${iconUrl}" alt="${game.name} logo"
+                                loading="lazy" referrerpolicy="no-referrer"
+                                onload="this.classList.add('loaded'); this.parentNode.classList.remove('loading');"
+                                onerror="this.style.display='none'; this.parentNode.classList.remove('loading'); this.nextElementSibling.classList.add('show');">
+                            <span class="emoji-fallback">🎮</span>
+                        </div>
+                    `;
+
+                    const keyDisplay = canCopy
+                        ? `<div class="game-key revealed">Key: ${game.key}</div>`
+                        : `<div class="game-key locked">Key: ••••••••••••</div>`;
+
+                    const copyBtn = `<button class="btn-copy" onclick="copyKey(${game.id}, this)">Copy Key</button>`;
+
+                    const dlUrl = game.downloadUrl || '';
+                    const dlBtn = dlUrl
+                        ? `<a class="btn-download" href="${dlUrl}" target="_blank" rel="noopener">📥 Download</a>`
+                        : `<span class="btn-download disabled">📥 No Link</span>`;
 
                     html += `
                         <div class="game-item">
-                            <div class="game-icon">${iconHtml}</div>
+                            ${iconMarkup}
                             <div class="game-info">
                                 <div class="game-title">${game.name}</div>
-                                <div class="game-key">Key: ${game.key}</div>
+                                ${keyDisplay}
                             </div>
                             <div class="item-actions">
-                                <button class="btn-copy" onclick="copyKey(${game.id}, this)">Copy Key</button>
+                                ${copyBtn}
+                                ${dlBtn}
                             </div>
                         </div>
                     `;
                 });
-
-                listContainer.innerHTML = html;
+                list.innerHTML = html;
             }
 
-            // ========== COPY KEY (exposed globally) ==========
+            // ========== COPY KEY ==========
             window.copyKey = function(id, btnElement) {
-                const game = currentGames.find(g => g.id === id);
-                if (!game) {
-                    showToast('Key not found!', 'error');
+                const canCopy = isLoggedIn || isPremium;
+                if (!canCopy) {
+                    openPremiumModal();
                     return;
                 }
+                const game = currentGames.find(g => g.id === id);
+                if (!game) { showToast('Key not found!', 'error'); return; }
 
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(game.key).then(() => {
                         handleCopySuccess(btnElement, game.name);
-                    }).catch(() => {
-                        fallbackCopy(game.key, btnElement, game.name);
-                    });
+                    }).catch(() => fallbackCopy(game.key, btnElement, game.name));
                 } else {
                     fallbackCopy(game.key, btnElement, game.name);
                 }
@@ -483,37 +997,22 @@
             }
 
             function fallbackCopy(text, btn, name) {
-                const textArea = document.createElement('textarea');
-                textArea.value = text;
-                document.body.appendChild(textArea);
-                textArea.select();
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
                 try {
                     document.execCommand('copy');
                     handleCopySuccess(btn, name);
                 } catch (err) {
                     showToast('Copy failed! Copy manually.', 'error');
                 }
-                document.body.removeChild(textArea);
+                document.body.removeChild(ta);
             }
 
-            // ========== INITIAL RENDER ==========
+            // ========== INIT ==========
+            updateHeaderUI();
             renderList();
-
-            // Ensure no login modal or admin features remain.
-            const authBtn = document.getElementById('authToggleBtn');
-            if (authBtn) authBtn.style.display = 'none';
-            
-            const adminForm = document.getElementById('adminForm');
-            if (adminForm) adminForm.style.display = 'none';
-
-            const modal = document.getElementById('loginModal');
-            if (modal) modal.style.display = 'none';
-
-            // Override any potential admin functions
-            window.toggleAuthModal = function() {};
-            window.performLogin = function() {};
-            window.addGame = function() { showToast('Admin access removed', 'error'); };
-            window.deleteGame = function() { showToast('Admin access removed', 'error'); };
         })();
     </script>
 </body>
