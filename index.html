@@ -6,22 +6,22 @@
     <title>All Mods Keys • Secure</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-        body { background: #e8e8e8; display: flex; justify-content: center; min-height: 100vh; }
+        body { background: #f2f4f7; display: flex; justify-content: center; min-height: 100vh; }
 
         .app-container {
             width: 100%;
             max-width: 480px;
-            background: #f9f9f9;
+            background: #ffffff;
             min-height: 100vh;
             position: relative;
-            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+            box-shadow: 0 0 24px rgba(0,0,0,0.06);
         }
 
         /* ========== HEADER ========== */
         .app-header {
             background: #ffffff;
-            padding: 14px 16px;
-            border-bottom: 1px solid #e5e5e5;
+            padding: 16px 18px;
+            border-bottom: 1px solid #eef0f3;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -33,10 +33,10 @@
         .header-title h1 {
             font-size: 19px;
             font-weight: 700;
-            color: #000;
-            letter-spacing: -0.5px;
+            color: #111;
+            letter-spacing: -0.4px;
         }
-        .header-title span { font-size: 11px; color: #888; display: block; margin-top: 2px; }
+        .header-title span { font-size: 11px; color: #9aa0a6; display: block; margin-top: 3px; }
 
         .header-actions {
             display: flex;
@@ -45,9 +45,9 @@
             flex-shrink: 0;
         }
         .auth-btn {
-            background: #000;
-            border: 1px solid #000;
-            padding: 7px 10px;
+            background: #111;
+            border: 1px solid #111;
+            padding: 7px 12px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
@@ -66,7 +66,7 @@
             background: #f3e5f5;
             border: 1px solid #ce93d8;
             color: #6a1b9a;
-            padding: 7px 10px;
+            padding: 7px 12px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
@@ -82,41 +82,41 @@
             color: #5d4037;
             font-size: 11px;
             font-weight: 800;
-            padding: 6px 10px;
+            padding: 6px 12px;
             border-radius: 20px;
             white-space: nowrap;
             display: none;
-            box-shadow: 0 2px 6px rgba(255,179,0,0.4);
+            box-shadow: 0 2px 6px rgba(255,179,0,0.35);
         }
         .premium-badge.visible { display: inline-block; }
 
         /* ========== GAME LIST ========== */
         .game-list {
-            padding: 0;
+            padding: 0 0 10px;
             background: #ffffff;
             display: flex;
             flex-direction: column;
-            margin-top: 10px;
-            border-radius: 16px 16px 0 0;
-            overflow: hidden;
+            margin-top: 0;
         }
         .game-item {
             display: flex;
             align-items: center;
-            padding: 12px 14px;
-            border-bottom: 8px solid #f5f5f5;
-            background: #fff;
+            padding: 14px 18px;
+            border-bottom: 1px solid #f0f2f5;
+            background: #ffffff;
             position: relative;
+            transition: background 0.15s;
         }
         .game-item:last-child { border-bottom: none; }
+        .game-item:hover { background: #fafbfc; }
 
         /* ========== GAME ICON ========== */
         .game-icon {
             width: 48px;
             height: 48px;
-            border-radius: 10px;
-            background: #ececec;
-            margin-right: 12px;
+            border-radius: 12px;
+            background: #f5f6f8;
+            margin-right: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -144,7 +144,7 @@
         .game-icon.loading::before {
             content: '';
             position: absolute; inset: 0;
-            background: linear-gradient(90deg, #ececec 25%, #f7f7f7 50%, #ececec 75%);
+            background: linear-gradient(90deg, #f0f1f3 25%, #fafbfc 50%, #f0f1f3 75%);
             background-size: 200% 100%;
             animation: shimmer 1.2s infinite;
             z-index: 2;
@@ -165,21 +165,21 @@
         .game-title {
             font-size: 15px;
             font-weight: 700;
-            color: #222;
+            color: #111;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .game-key {
             font-size: 11px;
-            color: #888;
-            margin-top: 3px;
+            color: #9aa0a6;
+            margin-top: 4px;
             font-family: 'Consolas', monospace;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .game-key.locked { color: #bbb; letter-spacing: 1px; }
+        .game-key.locked { color: #c0c4c8; letter-spacing: 1px; }
         .game-key.revealed { color: #1a73e8; font-weight: 600; }
 
         .item-actions {
@@ -194,22 +194,22 @@
             color: white;
             border: none;
             padding: 6px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
             white-space: nowrap;
         }
-        .btn-copy:active { opacity: 0.7; transform: scale(0.95); }
+        .btn-copy:active { opacity: 0.8; transform: scale(0.95); }
         .btn-copy.copied { background: #34a853; }
 
         .btn-download {
-            background: #fff;
+            background: #ffffff;
             color: #2e7d32;
-            border: 1px solid #a5d6a7;
+            border: 1px solid #c8e6c9;
             padding: 5px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -221,16 +221,16 @@
         }
         .btn-download:active { transform: scale(0.95); background: #e8f5e9; }
         .btn-download.disabled {
-            background: #f5f5f5;
-            color: #bdbdbd;
-            border-color: #eee;
+            background: #f5f6f8;
+            color: #c0c4c8;
+            border-color: #eef0f3;
             pointer-events: none;
         }
 
         /* ========== MODALS ========== */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.65);
+            background: rgba(17,17,17,0.55);
             display: none;
             align-items: center;
             justify-content: center;
@@ -240,53 +240,57 @@
         .modal-overlay.visible { display: flex; }
 
         .modal-box {
-            background: white;
-            padding: 26px 22px;
-            border-radius: 16px;
+            background: #ffffff;
+            padding: 28px 24px;
+            border-radius: 18px;
             width: 100%;
             max-width: 360px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.18);
             animation: popIn 0.25s ease;
             max-height: 90vh;
             overflow-y: auto;
         }
         @keyframes popIn {
-            from { transform: scale(0.9); opacity: 0; }
+            from { transform: scale(0.92); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
         .modal-box h2 { font-size: 20px; margin-bottom: 6px; color: #111; }
-        .modal-box p.sub { font-size: 13px; color: #888; margin-bottom: 16px; }
+        .modal-box p.sub { font-size: 13px; color: #9aa0a6; margin-bottom: 18px; }
         .modal-box input {
             width: 100%;
             padding: 12px 14px;
             margin-bottom: 10px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            border: 1px solid #e0e3e7;
+            border-radius: 10px;
             font-size: 15px;
             outline: none;
+            background: #fafbfc;
+            transition: border 0.2s, background 0.2s;
         }
-        .modal-box input:focus { border-color: #1a73e8; }
+        .modal-box input:focus { border-color: #1a73e8; background: #ffffff; }
         .btn-primary {
             width: 100%;
-            background: #000;
+            background: #111;
             color: #fff;
             border: none;
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: 700;
             font-size: 15px;
             cursor: pointer;
             margin-top: 4px;
+            transition: opacity 0.2s;
         }
-        .btn-primary:active { transform: scale(0.98); }
+        .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
         .close-x {
-            margin-top: 14px;
+            margin-top: 16px;
             display: block;
-            color: #888;
+            color: #9aa0a6;
             cursor: pointer;
             font-size: 14px;
         }
+        .close-x:hover { color: #555; }
         .err-msg {
             color: #d32f2f;
             font-size: 13px;
@@ -306,28 +310,29 @@
         .price-tag small {
             font-size: 14px;
             font-weight: 600;
-            color: #999;
+            color: #9aa0a6;
             display: block;
             margin-top: 2px;
         }
         .benefits {
-            background: #fff8e1;
-            border-radius: 10px;
-            padding: 12px 14px;
-            margin: 14px 0;
+            background: #fffdf5;
+            border: 1px solid #ffe9c2;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 16px 0;
             text-align: left;
             font-size: 13px;
             color: #5d4037;
-            line-height: 1.7;
+            line-height: 1.8;
         }
-        .benefits div { display: flex; align-items: center; gap: 6px; }
+        .benefits div { display: flex; align-items: center; gap: 8px; }
         .contact-title {
             font-size: 12px;
             font-weight: 700;
-            color: #666;
+            color: #9aa0a6;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin: 14px 0 8px;
+            margin: 16px 0 10px;
         }
         .contact-links {
             display: flex;
@@ -339,7 +344,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border-radius: 10px;
             text-decoration: none;
             font-weight: 700;
@@ -356,13 +361,13 @@
             background: #0088cc;
         }
         .unlock-section {
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px dashed #ddd;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed #e0e3e7;
         }
         .unlock-section p {
             font-size: 12px;
-            color: #888;
+            color: #9aa0a6;
             margin-bottom: 8px;
         }
         .unlock-row {
@@ -379,36 +384,38 @@
             font-family: 'Consolas', monospace;
         }
         .unlock-row button {
-            background: #000;
+            background: #111;
             color: #fff;
             border: none;
             padding: 10px 16px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
             white-space: nowrap;
+            transition: opacity 0.2s;
         }
+        .unlock-row button:active { transform: scale(0.97); }
         .premium-note {
-            background: #e3f2fd;
+            background: #f0f7ff;
             border-left: 3px solid #1a73e8;
             padding: 10px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 12px;
             color: #1565c0;
             text-align: left;
-            margin-top: 12px;
-            line-height: 1.5;
+            margin-top: 14px;
+            line-height: 1.6;
         }
 
         /* ========== CODES LIST POPUP (ADMIN) ========== */
         .codes-modal-box {
-            background: white;
-            padding: 22px 18px;
-            border-radius: 16px;
+            background: #ffffff;
+            padding: 24px 20px;
+            border-radius: 18px;
             width: 100%;
             max-width: 420px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.18);
             animation: popIn 0.25s ease;
             max-height: 85vh;
             overflow-y: auto;
@@ -421,7 +428,7 @@
         }
         .codes-modal-box p.sub {
             font-size: 12px;
-            color: #888;
+            color: #9aa0a6;
             text-align: center;
             margin-bottom: 14px;
         }
@@ -429,21 +436,21 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
         .code-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background: #f5f5f5;
+            background: #fafbfc;
             padding: 9px 10px;
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            border: 1px solid #eef0f3;
         }
         .code-num {
             font-size: 10px;
-            color: #999;
+            color: #9aa0a6;
             font-weight: 700;
             min-width: 20px;
         }
@@ -470,14 +477,14 @@
         .code-copy:active { transform: scale(0.95); }
         .code-copy.copied { background: #34a853; }
         .codes-warning {
-            background: #fff3cd;
+            background: #fff8e1;
             border-left: 3px solid #ff9800;
             padding: 10px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 12px;
             color: #856404;
             text-align: left;
-            line-height: 1.5;
+            line-height: 1.6;
             margin-bottom: 12px;
         }
 
@@ -485,7 +492,7 @@
         .empty-state {
             padding: 40px;
             text-align: center;
-            color: #888;
+            color: #9aa0a6;
             font-size: 15px;
         }
         .empty-state .icon { font-size: 40px; margin-bottom: 10px; }
@@ -502,13 +509,13 @@
             text-align: center;
         }
         .toast {
-            background: #333;
+            background: #111;
             color: #fff;
             padding: 12px 16px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: 500;
             font-size: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
             animation: toastAnim 2.5s forwards;
             margin-bottom: 8px;
         }
@@ -581,7 +588,7 @@
             <div class="unlock-section">
                 <p>Enter your unlock code:</p>
                 <div class="unlock-row">
-                    <input type="text" id="premiumCodeInput" placeholder="WSMODSXXXXXXXXXXXXXX" maxlength="20" autocomplete="off">
+                    <input type="text" id="premiumCodeInput" placeholder="Enter 20-char code" maxlength="20" autocomplete="off">
                     <button onclick="verifyPremiumCode()">Unlock</button>
                 </div>
                 <div class="err-msg" id="premiumError">❌ Invalid code. Contact admin.</div>
@@ -616,23 +623,24 @@
 
             // ==================================================
             // 🎫 15 UNIQUE PREMIUM CODES (20 characters each)
+            // ✅ NEW CODES — changed from previous version
             // ==================================================
             const PREMIUM_CODES = [
-                'WSMODSA1B2C3D4E5F6G7',
-                'WSMODSH8I9J0K1L2M3N4',
-                'WSMODSO5P6Q7R8S9T0U1',
-                'WSMODSV2W3X4Y5Z6A7B8',
-                'WSMODSC9D0E1F2G3H4I5',
-                'WSMODSJ6K7L8M9N0O1P2',
-                'WSMODSQ3R4S5T6U7V8W9',
-                'WSMODSX0Y1Z2A3B4C5D6',
-                'WSMODSE7F8G9H0I1J2K3',
-                'WSMODSL4M5N6O7P8Q9R0',
-                'WSMODSS1T2U3V4W5X6Y7',
-                'WSMODSZ8A9B0C1D2E3F4',
-                'WSMODSG5H6I7J8K9L0M1',
-                'WSMODSN2O3P4Q5R6S7T8',
-                'WSMODSU9V0W1X2Y3Z4A5'
+                'MODX9K2L5P7Q1R4T8V',
+                'PROZ3M6N8W0Y2B5D9F',
+                'VIPC4H7J1K3L6M9P2',
+                'KEYR5T8Y0U2I4O6A7',
+                'UNLKS9D1F3G5H7J0K',
+                'GOLDE2W4R6T8Y0U1I',
+                'STARF3G5H7J9K2L4Z',
+                'BOSSN6M8P0Q2R4S6T',
+                'MAXV7B9C1D3E5F7G9',
+                'PLUSX8Y0Z2A4B6C8D',
+                'ULTRA1M3N5O7P9Q1R',
+                'SUPER3T5V7W9X1Y3Z',
+                'MEGA5B7C9D1E3F5G',
+                'TURBO7H9J1K3L5M7N',
+                'POWER9P1Q3R5S7T9U'
             ];
 
             // ==================================================
@@ -643,7 +651,6 @@
 
             // ==================================================
             // 🎮 DEFAULT GAMES
-            // ✅ सभी downloadUrl अपडेटेड हैं (DevUploads links)
             // ==================================================
             const DEFAULT_GAMES = [
                 {
@@ -699,7 +706,6 @@
                 } catch (e) { return false; }
             })();
 
-            // ⚠️ version बढ़ाया ताकि नए downloadUrl fresh load हों
             const STORAGE_KEY = 'modKeys_fixed_data_v5';
             const AUTH_KEY = 'modKeys_auth_v1';
             const PREMIUM_KEY = 'modKeys_premium_v1';
