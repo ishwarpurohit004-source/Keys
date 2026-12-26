@@ -622,25 +622,25 @@
             const VALID_PASSWORD = 'ishwar13441';
 
             // ==================================================
-            // 🎫 15 UNIQUE PREMIUM CODES (20 characters each)
-            // ✅ NEW CODES — changed from previous version
+            // 🎫 15 NEW UNIQUE PREMIUM CODES (20 chars each)
+            // ✅ सभी कोड पूरी तरह नए — पुराने कोड अब काम नहीं करेंगे
             // ==================================================
             const PREMIUM_CODES = [
-                'MODX9K2L5P7Q1R4T8V',
-                'PROZ3M6N8W0Y2B5D9F',
-                'VIPC4H7J1K3L6M9P2',
-                'KEYR5T8Y0U2I4O6A7',
-                'UNLKS9D1F3G5H7J0K',
-                'GOLDE2W4R6T8Y0U1I',
-                'STARF3G5H7J9K2L4Z',
-                'BOSSN6M8P0Q2R4S6T',
-                'MAXV7B9C1D3E5F7G9',
-                'PLUSX8Y0Z2A4B6C8D',
-                'ULTRA1M3N5O7P9Q1R',
-                'SUPER3T5V7W9X1Y3Z',
-                'MEGA5B7C9D1E3F5G',
-                'TURBO7H9J1K3L5M7N',
-                'POWER9P1Q3R5S7T9U'
+                'QX7M2P9L4K1N8R5T3V',
+                'ZP4W6Y8B0D2F5H7J9L',
+                'VN3C6X9Z1A4E7I0O2U',
+                'KR8T2M5P7S0V3Y6B9',
+                'HY1J4L7N0Q3U6W9Z2',
+                'FD5G8K1M4P7R0T3X6',
+                'SA2D6F9H1K4N7Q0W3',
+                'BG8J2L5P9S1V4Y7A0',
+                'NM3Q6T9W2Z5C8F1I4',
+                'PL7R0U3X6A9D2G5J8',
+                'ZX4C7F0I3L6O9S2V5',
+                'WQ8E1R4T7Y0U3I6P9',
+                'MK2P6S9V1Y4B7D0G3',
+                'RJ5T8W1Z4C7F0H3K6',
+                'YU9B2E5H8K1N4Q7T0'
             ];
 
             // ==================================================
@@ -708,7 +708,13 @@
 
             const STORAGE_KEY = 'modKeys_fixed_data_v5';
             const AUTH_KEY = 'modKeys_auth_v1';
-            const PREMIUM_KEY = 'modKeys_premium_v1';
+
+            // 🔥 PREMIUM KEY VERSION v1 → v2
+            // इससे पुराने premium users का स्टेटस अपने आप रीसेट हो जाएगा
+            const PREMIUM_KEY = 'modKeys_premium_v2';
+
+            // ✅ पुराने v1 premium key को भी delete कर दें (extra safety)
+            try { localStorage.removeItem('modKeys_premium_v1'); } catch (e) {}
 
             function getGames() {
                 if (!STORAGE_AVAILABLE) return JSON.parse(JSON.stringify(DEFAULT_GAMES));
